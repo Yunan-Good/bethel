@@ -1,0 +1,613 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>영적 신호등</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="주간 신앙생활 점검표를 휴대폰에서 입력하는 한국어 페이지입니다. 큐티, 기도, 공예배, 가정예배, 감사, 이웃 섬김을 요일별로 체크하면 항목마다 초록·노랑·빨강 신호등과 이번 주 종합 평가가 나오고, 인쇄용 평가지로 볼 수 있습니다. 주간 체크리스트, 영성 일지, 신호등 평가표라고도 부릅니다.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* Layout: 한 열 모바일 폼(입력) + 종이 평가지(출력). 신호등 3색은 의미색, 강조색은 남색 하나. */
+:root{
+  --bg:#F3F5F8; --surface:#FFFFFF; --surface-2:#E8ECF3;
+  --ink:#14213D; --muted:#566077; --line:#D3D9E4;
+  --accent:#2B3A8C; --accent-ink:#FFFFFF; --housing:#1B2236;
+  --g:#1F9D55; --g-tint:#E1F4E8; --g-text:#0F6B38;
+  --y:#F2B01E; --y-tint:#FFF2CF; --y-text:#7A5600;
+  --r:#D8402F; --r-tint:#FDE5E1; --r-text:#A3261A;
+  --f-display:'Do Hyeon','Noto Sans KR',system-ui,sans-serif;
+  --f-body:'Noto Sans KR',system-ui,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0F1522; --surface:#172033; --surface-2:#1F2A41;
+    --ink:#E8ECF5; --muted:#9AA5BD; --line:#2B3752;
+    --accent:#8EA2FF; --accent-ink:#0F1522; --housing:#070B14;
+    --g:#3CC97A; --g-tint:#153626; --g-text:#7FE0A8;
+    --y:#F5C542; --y-tint:#3A2F10; --y-text:#F2D06B;
+    --r:#F0685A; --r-tint:#3C1B18; --r-text:#FF9C91;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0F1522; --surface:#172033; --surface-2:#1F2A41;
+  --ink:#E8ECF5; --muted:#9AA5BD; --line:#2B3752;
+  --accent:#8EA2FF; --accent-ink:#0F1522; --housing:#070B14;
+  --g:#3CC97A; --g-tint:#153626; --g-text:#7FE0A8;
+  --y:#F5C542; --y-tint:#3A2F10; --y-text:#F2D06B;
+  --r:#F0685A; --r-tint:#3C1B18; --r-text:#FF9C91;
+  color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+body{
+  background:var(--bg); color:var(--ink);
+  font:400 15px/1.6 var(--f-body);
+  padding-block:20px 40px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  word-break:keep-all; overflow-wrap:anywhere;
+}
+h1,h2,h3,p,ul{margin:0}
+ul{padding:0;list-style:none}
+.display{font-family:var(--f-display);font-weight:400;letter-spacing:.01em}
+.wrap{max-width:680px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* header */
+.top{display:flex;flex-direction:column;gap:14px}
+.brand{display:flex;align-items:center;gap:14px}
+.lights{display:flex;flex-direction:column;gap:4px;padding:7px 6px;background:var(--housing);border-radius:999px;border:1px solid var(--line)}
+.lights i{width:11px;height:11px;border-radius:50%;display:block}
+.lights i:nth-child(1){background:var(--r)}
+.lights i:nth-child(2){background:var(--y)}
+.lights i:nth-child(3){background:var(--g)}
+.brand h1{font-size:34px;line-height:1.1;text-wrap:balance}
+.brand p{font-size:13.5px;color:var(--muted);margin-top:4px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;background:var(--surface-2);border-radius:12px}
+.tabs button{font:inherit;font-weight:700;padding:10px;border:0;border-radius:9px;background:transparent;color:var(--muted);cursor:pointer;min-height:44px}
+.tabs button[aria-selected="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(20,33,61,.18)}
+
+.panel{display:flex;flex-direction:column;gap:16px}
+.section-title{font-size:13px;font-weight:700;color:var(--muted)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px}
+
+/* form */
+.week-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+label{display:block;font-size:13px;font-weight:700;color:var(--muted);margin-bottom:4px}
+input[type=text],input[type=date],textarea{
+  width:100%;min-width:0;font:inherit;font-size:16px;color:var(--ink);
+  background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:46px;
+}
+textarea{min-height:92px;resize:vertical;line-height:1.6}
+
+.live{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.live-counts{display:flex;gap:14px;font-variant-numeric:tabular-nums;font-weight:700}
+.live-counts span{display:inline-flex;align-items:center;gap:6px}
+.live-result{font-weight:700;font-size:14px}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--muted);flex:none}
+[data-l="g"]>.dot,.dot[data-l="g"]{background:var(--g)}
+[data-l="y"]>.dot,.dot[data-l="y"]{background:var(--y)}
+[data-l="r"]>.dot,.dot[data-l="r"]{background:var(--r)}
+
+.items{display:flex;flex-direction:column;gap:12px}
+.item-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.item-name{font-size:16px;font-weight:700}
+.item-meta{font-size:13.5px;color:var(--muted);margin:2px 0 12px;font-variant-numeric:tabular-nums}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.day{
+  aspect-ratio:1;width:100%;max-height:48px;padding:0;display:grid;place-items:center;
+  border:1.5px solid var(--line);background:var(--bg);color:var(--muted);
+  border-radius:50%;font:700 13px var(--f-body);cursor:pointer;
+}
+.day[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.day.na{border-style:dashed;cursor:default;color:var(--line);background:transparent}
+.rule{margin-top:10px;font-size:12.5px;color:var(--muted)}
+
+.chip{display:inline-flex;align-items:center;gap:6px;padding:3px 11px 3px 9px;border-radius:999px;font-size:13px;font-weight:700;background:var(--surface-2);color:var(--muted)}
+.chip[data-l="g"]{background:var(--g-tint);color:var(--g-text)}
+.chip[data-l="y"]{background:var(--y-tint);color:var(--y-text)}
+.chip[data-l="r"]{background:var(--r-tint);color:var(--r-text)}
+
+.actions{display:flex;flex-direction:column;gap:10px}
+.btn{font:inherit;font-weight:700;border-radius:12px;padding:12px 18px;border:1.5px solid var(--accent);cursor:pointer;min-height:48px;background:transparent;color:var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-ink)}
+.btn.quiet{border-color:var(--line);color:var(--muted)}
+.btn.warn{border-color:var(--r);color:var(--r-text);background:var(--r-tint)}
+
+.toolbar{display:flex;flex-direction:column;gap:10px}
+.toolbar .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hint{font-size:12.5px;color:var(--muted)}
+#copyFallback{font-size:14px}
+
+/* sheet */
+.sheet{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 14px;display:flex;flex-direction:column;gap:16px}
+.sheet-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;padding-bottom:12px;border-bottom:2px solid var(--ink)}
+.eyebrow{font-size:12.5px;font-weight:700;color:var(--muted);letter-spacing:.06em}
+.sheet-head h2{font-size:30px;line-height:1.15}
+.meta{font-size:14px;line-height:1.7}
+.fill{display:inline-block;min-width:7em;border-bottom:1px solid var(--ink);padding:0 4px;font-weight:700}
+.sheet h3{font-size:14px;font-weight:700;margin-bottom:6px}
+.tablewrap{overflow-x:auto}
+table{width:100%;min-width:330px;border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular-nums}
+th,td{padding:7px 2px;border-bottom:1px solid var(--line);text-align:center;vertical-align:middle}
+thead th{font-size:12px;color:var(--muted);font-weight:700;border-bottom:1.5px solid var(--ink)}
+tbody th{text-align:left;font-weight:700;padding-right:6px;line-height:1.35;min-width:76px}
+.mk{display:inline-grid;place-items:center;width:18px;height:18px;border:1.5px solid var(--muted);border-radius:4px;font-size:13px;font-weight:700;line-height:1;color:var(--ink)}
+.mk.on{background:var(--surface-2);border-color:var(--ink)}
+.nac{color:var(--muted)}
+.sum{font-weight:700;white-space:nowrap;padding-inline:4px}
+.sig{display:inline-flex;align-items:center;gap:4px;font-weight:700;font-size:12px;white-space:nowrap}
+.sig[data-l="g"]{color:var(--g-text)}.sig[data-l="y"]{color:var(--y-text)}.sig[data-l="r"]{color:var(--r-text)}
+
+.verdict{display:flex;gap:14px 20px;flex-wrap:wrap;align-items:center;padding:14px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface-2)}
+.verdict[data-kind="g"]{background:var(--g-tint);border-color:var(--g)}
+.verdict[data-kind="r"]{background:var(--r-tint);border-color:var(--r)}
+.verdict[data-kind="mix"]{background:var(--y-tint);border-color:var(--y)}
+.counts{display:flex;gap:16px}
+.cnt{display:flex;flex-direction:column;align-items:center;gap:0;min-width:44px}
+.cnt b{font-family:var(--f-display);font-weight:400;font-size:30px;line-height:1.1}
+.cnt span{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700}
+.result{display:flex;flex-direction:column;gap:2px;min-width:0}
+.result small{font-size:12px;font-weight:700;color:var(--muted)}
+.res{font-family:var(--f-display);font-size:24px;line-height:1.25}
+
+.eval li{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:baseline;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}
+.eval .num{font-variant-numeric:tabular-nums;color:var(--muted)}
+.notes{display:grid;gap:12px}
+.note-box{
+  min-height:90px;padding:0 12px;white-space:pre-wrap;line-height:28px;font-size:14.5px;
+  border:1px solid var(--line);border-radius:10px;
+  background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 27px,var(--line) 27px,var(--line) 28px);
+}
+.legend{font-size:11.5px;color:var(--muted);line-height:1.7;border-top:1px solid var(--line);padding-top:10px}
+
+@media (prefers-reduced-motion: no-preference){
+  .day,.btn,.chip{transition:background-color .15s,border-color .15s,color .15s}
+}
+
+@page{size:A4;margin:14mm}
+@media print{
+  :root,:root:not([data-theme="light"]),:root[data-theme="dark"]{
+    --bg:#FFFFFF; --surface:#FFFFFF; --surface-2:#EEF0F4;
+    --ink:#111827; --muted:#4B5563; --line:#C9CED8;
+    --g:#1F9D55; --g-tint:#E1F4E8; --g-text:#0F6B38;
+    --y:#E0A100; --y-tint:#FFF2CF; --y-text:#6B4A00;
+    --r:#D8402F; --r-tint:#FDE5E1; --r-text:#A3261A;
+    color-scheme:light;
+  }
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{padding:0;background:#fff;font-size:13px}
+  .top,.toolbar,#panel-input{display:none!important}
+  #panel-sheet,#panel-sheet[hidden]{display:flex!important}
+  .sheet{border:0;border-radius:0;padding:0;gap:14px}
+  .tablewrap{overflow:visible}
+  table{font-size:13px}
+  .legend{font-size:11px}
+}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <div class="lights" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div>
+        <h1 class="display">영적 신호등</h1>
+        <p>손으로 체크한 한 주를 입력하면 평가지가 만들어집니다.</p>
+      </div>
+    </div>
+    <div class="tabs" role="tablist" aria-label="화면 선택">
+      <button type="button" role="tab" id="tabIn" aria-selected="true" aria-controls="panel-input">입력</button>
+      <button type="button" role="tab" id="tabOut" aria-selected="false" aria-controls="panel-sheet">평가지</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="panel" id="panel-input" role="tabpanel" aria-labelledby="tabIn">
+      <div>
+        <h2 class="section-title" style="margin-bottom:8px">기간과 이름</h2>
+        <div class="card week-grid">
+          <div>
+            <label for="inStart">시작일 (월요일)</label>
+            <input type="date" id="inStart">
+          </div>
+          <div>
+            <label for="inLabel">주차 표기</label>
+            <input type="text" id="inLabel" autocomplete="off">
+          </div>
+          <div style="grid-column:1/-1">
+            <label for="inName">이름</label>
+            <input type="text" id="inName" autocomplete="name" placeholder="이름을 입력하세요">
+          </div>
+        </div>
+      </div>
+
+      <div class="card live" aria-live="polite">
+        <div class="live-counts" id="liveCounts"></div>
+        <div class="live-result" id="liveResult"></div>
+      </div>
+
+      <div>
+        <h2 class="section-title" style="margin-bottom:8px">요일별 체크 (종이에 표시한 칸을 누르세요)</h2>
+        <div class="items" id="items"></div>
+      </div>
+
+      <div>
+        <h2 class="section-title" style="margin-bottom:8px">이번 주 짧은 돌아보기</h2>
+        <div class="card" style="display:grid;gap:14px">
+          <div>
+            <label for="inGood">가장 잘 지킨 초록불 (감사)</label>
+            <textarea id="inGood" placeholder="예: 매일 감사 고백을 이어 갔다"></textarea>
+          </div>
+          <div>
+            <label for="inNext">다음 주에 끌어올릴 노란불·빨간불 (다짐)</label>
+            <textarea id="inNext" placeholder="예: 가정예배를 주 2회 드리기"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn primary" id="goSheet">평가지 보기</button>
+        <button type="button" class="btn quiet" id="reset">새 주 시작 (체크 지우기)</button>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-sheet" role="tabpanel" aria-labelledby="tabOut" hidden>
+      <div class="toolbar">
+        <div class="row">
+          <button type="button" class="btn" id="backIn">입력으로 돌아가기</button>
+          <button type="button" class="btn primary" id="copyBtn">결과 글 복사</button>
+        </div>
+        <p class="hint" id="copyMsg" role="status">인쇄하려면 브라우저 메뉴의 &lsquo;인쇄&rsquo;를 사용하세요. 인쇄 화면에는 평가지만 나옵니다. 앱에서 인쇄 메뉴가 없으면 이 화면을 캡처해서 인쇄하세요.</p>
+        <textarea id="copyFallback" readonly hidden aria-label="복사할 결과 글"></textarea>
+      </div>
+
+      <article class="sheet" id="sheet">
+        <div class="sheet-head">
+          <div>
+            <p class="eyebrow">주간 평가지</p>
+            <h2 class="display">영적 신호등</h2>
+          </div>
+          <div class="meta">
+            <p id="shWeek"></p>
+            <p>이름 <span class="fill" id="shName"></span></p>
+          </div>
+        </div>
+
+        <section>
+          <h3>주간 점검표</h3>
+          <div class="tablewrap">
+            <table>
+              <thead>
+                <tr><th scope="col" style="text-align:left">점검 항목</th><th scope="col">월</th><th scope="col">화</th><th scope="col">수</th><th scope="col">목</th><th scope="col">금</th><th scope="col">토</th><th scope="col">주일</th><th scope="col">합계</th><th scope="col">신호등</th></tr>
+              </thead>
+              <tbody id="shRows"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="verdict" id="shVerdict" data-kind="n">
+          <div class="counts" id="shCounts"></div>
+          <div class="result">
+            <small>이번 주 종합</small>
+            <div id="shResult"></div>
+          </div>
+        </section>
+
+        <section>
+          <h3>항목별 평가</h3>
+          <ul class="eval" id="shEval"></ul>
+        </section>
+
+        <section>
+          <h3>이번 주 짧은 돌아보기</h3>
+          <div class="notes">
+            <div>
+              <p class="hint" style="margin-bottom:4px">가장 잘 지킨 초록불 (감사)</p>
+              <div class="note-box" id="shGood"></div>
+            </div>
+            <div>
+              <p class="hint" style="margin-bottom:4px">다음 주에 끌어올릴 노란불·빨간불 (다짐)</p>
+              <div class="note-box" id="shNext"></div>
+            </div>
+          </div>
+        </section>
+
+        <p class="legend">
+          신호등 기준 &middot; 큐티·기도·감사: 초록 5~7회, 노랑 2~4회, 빨강 0~1회 &middot; 공예배(수·금·주일): 초록 3회, 노랑 2회(주일 포함), 빨강 0~1회 또는 주일 결석 &middot; 가정예배·실천: 초록 2회 이상, 노랑 1회, 빨강 0회 &middot; 종합: 초록 4개 이상이면 올 그린라이트 근접, 빨강 2개 이상이면 회복 주간
+        </p>
+      </article>
+    </section>
+  </main>
+</div>
+
+<script>
+(function(){
+  var $ = function(s){ return document.querySelector(s); };
+  var DAYS = ['월','화','수','목','금','토','주일'];
+  var ALL = [0,1,2,3,4,5,6];
+  var LABEL = { g:'초록', y:'노랑', r:'빨강' };
+  var KEY = 'spiritual-signal-v1';
+
+  var ITEMS = [
+    { id:'qt',   name:'큐티(QT)', days:ALL, total:7,
+      rule:'초록 5~7회 · 노랑 2~4회 · 빨강 0~1회',
+      ev:function(n){ return n>=5?['g','묵상·적용 안정']:n>=2?['y','리듬 흔들림']:['r','거의 못 함']; } },
+    { id:'pray', name:'기도 (식기도 제외)', days:ALL, total:7,
+      rule:'초록 5~7회 · 노랑 2~4회 · 빨강 0~1회',
+      ev:function(n){ return n>=5?['g','매일 정한 시간 유지']:n>=2?['y','보완 필요']:['r','집중 필요']; } },
+    { id:'wor',  name:'공예배 (수·금·주일)', days:[2,4,6], total:3,
+      rule:'초록 3회 · 노랑 2회(주일 포함) · 빨강 0~1회 또는 주일 결석',
+      ev:function(n,c){
+        if(!c[6]) return ['r', n>=2 ? '주일 결석 (2회 참석이어도 빨강)' : n===0 ? '참석 없음' : '주일 결석'];
+        if(n===3) return ['g','모두 참석'];
+        if(n===2) return ['y','주일 포함 2회'];
+        return ['r','참석 부족'];
+      } },
+    { id:'fam',  name:'가정예배', days:ALL, total:0,
+      rule:'초록 2회 이상 · 노랑 1회 · 빨강 0회',
+      ev:function(n){ return n>=2?['g','목표 달성']:n===1?['y','최소 유지']:['r','드리지 못함']; } },
+    { id:'thx',  name:'감사 고백', days:ALL, total:7,
+      rule:'초록 5~7회 · 노랑 2~4회 · 빨강 0~1회',
+      ev:function(n){ return n>=5?['g','꾸준한 기록·고백']:n>=2?['y','가끔만 함']:['r','불평·무관심 경계']; } },
+    { id:'act',  name:'실천 (이웃 섬김)', days:ALL, total:0,
+      rule:'초록 2회 이상 · 노랑 1회 · 빨강 0회',
+      ev:function(n){ return n>=2?['g','구체적 섬김']:n===1?['y','작은 실천 1번']:['r','실천 없음']; } }
+  ];
+
+  /* dates */
+  function pad(n){ return String(n).padStart(2,'0'); }
+  function iso(d){ return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); }
+  function parse(s){ var p=s.split('-').map(Number); return new Date(p[0],p[1]-1,p[2]); }
+  function mondayOf(d){ var x=new Date(d.getFullYear(),d.getMonth(),d.getDate()); x.setDate(x.getDate()-((x.getDay()+6)%7)); return x; }
+  function autoLabel(s){
+    if(!s) return '';
+    var d=parse(s); var th=new Date(d); th.setDate(d.getDate()+3);
+    return th.getFullYear()+'년 '+(th.getMonth()+1)+'월 '+Math.ceil(th.getDate()/7)+'주차';
+  }
+  function rangeText(s){
+    if(!s) return '';
+    var d=parse(s), e=new Date(d); e.setDate(d.getDate()+6);
+    return (d.getMonth()+1)+'/'+d.getDate()+' ~ '+(e.getMonth()+1)+'/'+e.getDate();
+  }
+
+  /* state */
+  function emptyChecks(){
+    var c={}; ITEMS.forEach(function(it){ c[it.id]=ALL.map(function(){ return false; }); }); return c;
+  }
+  function fresh(name){
+    var s=iso(mondayOf(new Date()));
+    return { name:name||'', start:s, weekLabel:autoLabel(s), checks:emptyChecks(), good:'', next:'' };
+  }
+  function load(){
+    try{
+      var raw=localStorage.getItem(KEY);
+      if(raw){
+        var s=JSON.parse(raw);
+        if(s && s.checks){
+          var base=fresh(s.name);
+          ITEMS.forEach(function(it){
+            var a=s.checks[it.id];
+            if(Array.isArray(a) && a.length===7) base.checks[it.id]=a.map(Boolean);
+          });
+          if(typeof s.start==='string' && s.start) base.start=s.start;
+          if(typeof s.weekLabel==='string') base.weekLabel=s.weekLabel;
+          if(typeof s.good==='string') base.good=s.good;
+          if(typeof s.next==='string') base.next=s.next;
+          return base;
+        }
+      }
+    }catch(e){}
+    return fresh('');
+  }
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+  var state = load();
+
+  /* evaluation */
+  function evalAll(){
+    return ITEMS.map(function(it){
+      var c=state.checks[it.id];
+      var n=it.days.filter(function(i){ return c[i]; }).length;
+      var e=it.ev(n,c);
+      return { it:it, n:n, lvl:e[0], note:e[1] };
+    });
+  }
+  function overall(rs){
+    var g=rs.filter(function(r){ return r.lvl==='g'; }).length;
+    var y=rs.filter(function(r){ return r.lvl==='y'; }).length;
+    var rd=rs.filter(function(r){ return r.lvl==='r'; }).length;
+    var out=[];
+    if(g>=4) out.push(['g','올 그린라이트 근접']);
+    if(rd>=2) out.push(['r','회복 주간']);
+    if(!out.length) out.push(['n','꾸준히 쌓아 가는 주간']);
+    return { g:g, y:y, r:rd, out:out };
+  }
+  function totalText(r){ return r.it.total ? r.n+' / '+r.it.total+'회' : r.n+'회'; }
+
+  /* build input cards */
+  var refs={};
+  function el(tag,cls,text){
+    var e=document.createElement(tag);
+    if(cls) e.className=cls;
+    if(text!=null) e.textContent=text;
+    return e;
+  }
+  function buildItems(){
+    var box=$('#items');
+    ITEMS.forEach(function(it){
+      var card=el('section','card');
+      var head=el('div','item-head');
+      head.appendChild(el('h3','item-name',it.name));
+      var chip=el('span','chip');
+      chip.innerHTML='<i class="dot"></i><b></b>';
+      head.appendChild(chip);
+      var meta=el('p','item-meta');
+      var days=el('div','days');
+      var btns=[];
+      DAYS.forEach(function(d,i){
+        if(it.days.indexOf(i)>-1){
+          var b=el('button','day',d);
+          b.type='button';
+          b.setAttribute('aria-pressed','false');
+          b.setAttribute('aria-label', it.name+' '+d+(i<6?'요일':''));
+          b.addEventListener('click',function(){
+            state.checks[it.id][i]=!state.checks[it.id][i];
+            update();
+          });
+          days.appendChild(b); btns[i]=b;
+        }else{
+          days.appendChild(el('span','day na','–'));
+        }
+      });
+      card.appendChild(head); card.appendChild(meta); card.appendChild(days);
+      card.appendChild(el('p','rule',it.rule));
+      box.appendChild(card);
+      refs[it.id]={ chip:chip, meta:meta, btns:btns };
+    });
+  }
+
+  function updateInput(rs){
+    rs.forEach(function(r){
+      var f=refs[r.it.id];
+      f.chip.setAttribute('data-l',r.lvl);
+      f.chip.lastChild.textContent=LABEL[r.lvl];
+      f.meta.textContent=totalText(r)+' · '+r.note;
+      r.it.days.forEach(function(i){
+        f.btns[i].setAttribute('aria-pressed', state.checks[r.it.id][i] ? 'true':'false');
+      });
+    });
+    var o=overall(rs);
+    $('#liveCounts').innerHTML=
+      '<span data-l="g"><i class="dot"></i>초록 '+o.g+'</span>'+
+      '<span data-l="y"><i class="dot"></i>노랑 '+o.y+'</span>'+
+      '<span data-l="r"><i class="dot"></i>빨강 '+o.r+'</span>';
+    $('#liveResult').textContent=o.out.map(function(x){ return x[1]; }).join(' · ');
+  }
+
+  function renderSheet(rs){
+    var wl=state.weekLabel||autoLabel(state.start);
+    var rg=rangeText(state.start);
+    $('#shWeek').textContent=wl+(rg?' ('+rg+')':'');
+    $('#shName').textContent=state.name||'\u00a0';
+
+    $('#shRows').innerHTML=rs.map(function(r){
+      var c=state.checks[r.it.id];
+      var cells=DAYS.map(function(d,i){
+        if(r.it.days.indexOf(i)>-1){
+          return '<td><span class="mk'+(c[i]?' on':'')+'">'+(c[i]?'✓':'')+'</span></td>';
+        }
+        return '<td class="nac">-</td>';
+      }).join('');
+      return '<tr><th scope="row">'+r.it.name+'</th>'+cells+
+        '<td class="sum">'+totalText(r)+'</td>'+
+        '<td><span class="sig" data-l="'+r.lvl+'"><i class="dot"></i>'+LABEL[r.lvl]+'</span></td></tr>';
+    }).join('');
+
+    var o=overall(rs);
+    $('#shCounts').innerHTML=
+      '<div class="cnt"><b>'+o.g+'</b><span data-l="g"><i class="dot"></i>초록</span></div>'+
+      '<div class="cnt"><b>'+o.y+'</b><span data-l="y"><i class="dot"></i>노랑</span></div>'+
+      '<div class="cnt"><b>'+o.r+'</b><span data-l="r"><i class="dot"></i>빨강</span></div>';
+    $('#shResult').innerHTML=o.out.map(function(x){ return '<div class="res">'+x[1]+'</div>'; }).join('');
+    $('#shVerdict').setAttribute('data-kind', o.out.length>1 ? 'mix' : o.out[0][0]);
+
+    $('#shEval').innerHTML=rs.map(function(r){
+      return '<li><i class="dot" data-l="'+r.lvl+'"></i><div><b>'+r.it.name+'</b> '+
+        '<span class="num">'+totalText(r)+'</span> · '+LABEL[r.lvl]+' — '+r.note+'</div></li>';
+    }).join('');
+
+    $('#shGood').textContent=state.good;
+    $('#shNext').textContent=state.next;
+  }
+
+  function update(){
+    var rs=evalAll();
+    updateInput(rs);
+    renderSheet(rs);
+    save();
+  }
+
+  /* copy as text */
+  function buildText(){
+    var rs=evalAll(), o=overall(rs);
+    var wl=state.weekLabel||autoLabel(state.start), rg=rangeText(state.start);
+    var lines=['[영적 신호등] '+wl+(rg?' ('+rg+')':'')+(state.name?' · '+state.name:'')];
+    rs.forEach(function(r){ lines.push('- '+r.it.name+': '+totalText(r)+' '+LABEL[r.lvl]+' ('+r.note+')'); });
+    lines.push('종합: 초록 '+o.g+' · 노랑 '+o.y+' · 빨강 '+o.r+' → '+o.out.map(function(x){ return x[1]; }).join(', '));
+    if(state.good) lines.push('잘 지킨 초록불(감사): '+state.good);
+    if(state.next) lines.push('다음 주 다짐: '+state.next);
+    return lines.join('\n');
+  }
+  function onCopy(){
+    var text=buildText(), msg=$('#copyMsg'), fb=$('#copyFallback');
+    var done=function(){ fb.hidden=true; msg.textContent='결과 글을 복사했습니다.'; };
+    var fail=function(){
+      fb.hidden=false; fb.value=text; fb.rows=Math.min(12,text.split('\n').length+1);
+      fb.focus(); fb.select();
+      msg.textContent='자동 복사가 되지 않았습니다. 아래 글을 길게 눌러 복사하세요.';
+    };
+    try{
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(done,fail);
+      }else{ fail(); }
+    }catch(e){ fail(); }
+  }
+
+  /* tabs */
+  function show(which){
+    var input = which==='in';
+    $('#panel-input').hidden=!input;
+    $('#panel-sheet').hidden=input;
+    $('#tabIn').setAttribute('aria-selected', input?'true':'false');
+    $('#tabOut').setAttribute('aria-selected', input?'false':'true');
+    try{ window.scrollTo(0,0); }catch(e){}
+  }
+
+  /* wiring */
+  buildItems();
+  $('#inStart').value=state.start;
+  $('#inLabel').value=state.weekLabel;
+  $('#inName').value=state.name;
+  $('#inGood').value=state.good;
+  $('#inNext').value=state.next;
+
+  $('#inStart').addEventListener('input',function(e){
+    state.start=e.target.value;
+    state.weekLabel=autoLabel(state.start);
+    $('#inLabel').value=state.weekLabel;
+    update();
+  });
+  $('#inLabel').addEventListener('input',function(e){ state.weekLabel=e.target.value; update(); });
+  $('#inName').addEventListener('input',function(e){ state.name=e.target.value; update(); });
+  $('#inGood').addEventListener('input',function(e){ state.good=e.target.value; update(); });
+  $('#inNext').addEventListener('input',function(e){ state.next=e.target.value; update(); });
+
+  $('#tabIn').addEventListener('click',function(){ show('in'); });
+  $('#tabOut').addEventListener('click',function(){ show('out'); });
+  $('#goSheet').addEventListener('click',function(){ show('out'); });
+  $('#backIn').addEventListener('click',function(){ show('in'); });
+  $('#copyBtn').addEventListener('click',onCopy);
+
+  var resetBtn=$('#reset'), resetTimer=null;
+  resetBtn.addEventListener('click',function(){
+    if(!resetBtn.classList.contains('warn')){
+      resetBtn.classList.add('warn');
+      resetBtn.textContent='체크와 돌아보기를 지웁니다. 한 번 더 누르세요';
+      resetTimer=setTimeout(function(){
+        resetBtn.classList.remove('warn');
+        resetBtn.textContent='새 주 시작 (체크 지우기)';
+      },4000);
+      return;
+    }
+    clearTimeout(resetTimer);
+    state=fresh(state.name);
+    $('#inStart').value=state.start;
+    $('#inLabel').value=state.weekLabel;
+    $('#inGood').value=''; $('#inNext').value='';
+    resetBtn.classList.remove('warn');
+    resetBtn.textContent='새 주 시작 (체크 지우기)';
+    update();
+  });
+
+  update();
+})();
+</script>
+
+</body></html>
